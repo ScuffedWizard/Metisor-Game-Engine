@@ -55,6 +55,17 @@ body{
 img{ max-width: 100%; display: block; }
 a{ color: inherit; text-decoration: none; }
 
+::selection{
+  background: rgba(74, 127, 255, 0.22);
+  color: inherit;
+}
+
+:focus-visible{
+  outline: 2px solid var(--grad-1);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{
     animation-duration: 0.001ms !important;
@@ -200,8 +211,8 @@ section.theme-dark{
 }
 
 .nav--dark .nav__link--cta{
-  color: #0A0A0C;
-  background: linear-gradient(120deg, var(--grad-1), var(--grad-3));
+  color: #FFFFFF;
+  background: linear-gradient(120deg, var(--grad-1), var(--grad-2));
 }
 
 .nav__link--cta:hover{ opacity: 0.92; }
@@ -226,6 +237,26 @@ section.theme-dark{
 
 @media (max-width: 860px){
   .nav__links{ display: none; }
+  .nav.is-open .nav__links{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: var(--gutter);
+    right: var(--gutter);
+    padding: 20px;
+    gap: 16px;
+    border-radius: 18px;
+    background: rgba(250, 250, 249, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(14, 14, 16, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+  }
+  .nav.nav--dark.is-open .nav__links{
+    background: rgba(14, 14, 18, 0.94);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
   .nav__toggle{ display: flex; }
 }
 
@@ -323,6 +354,11 @@ section.theme-dark{
 .btn--ghost:hover{
   border-color: var(--ink);
   transform: translateY(-2px);
+}
+
+.btn:active,
+.nav__link--cta:active{
+  transform: scale(0.97) !important;
 }
 
 @media (max-width: 980px){
@@ -873,7 +909,7 @@ section.theme-dark{
 .footer{
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 28px var(--gutter) 48px;
+  padding: 28px calc(var(--gutter) + 72px) 48px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -896,3 +932,27 @@ section.theme-dark{
 .footer__links a:hover{
   color: #0E0E10;
 }
+
+/* =====================================================================
+   Wide-screen scaling — layout and headlines keep growing with the
+   viewport past 1600px instead of stopping at fixed widths, so 1080p+
+   monitors don't end up with empty sides. Every value equals the
+   original at its breakpoint, so nothing jumps.
+   ===================================================================== */
+@media (min-width: 1600px){
+  :root{ --max-w: min(82.5vw, 2500px); --gutter: clamp(48px, 3vw, 130px); }
+  .hero{ max-width: min(73.75vw, 2100px); }
+  .hero__sub{ max-width: clamp(620px, 38.75vw, 1100px); }
+  .core-hero__text{ max-width: clamp(620px, 38.75vw, 1100px); }
+  .backends{ max-width: clamp(780px, 48.75vw, 1300px); }
+  .pipeline__intro{ max-width: clamp(640px, 40vw, 1100px); }
+  .builders__intro{ max-width: clamp(720px, 45vw, 1200px); }
+  .get-metisor__sub{ max-width: clamp(480px, 30vw, 800px); }
+  .hero__headline{ font-size: clamp(128px, 8vw, 230px); }
+}
+@media (min-width: 1357px){
+  .core-hero__headline, .get-metisor__headline{ font-size: clamp(76px, 5.6vw, 160px); }
+}
+@media (min-width: 1308px){ .pipeline__headline{ font-size: clamp(68px, 5.2vw, 150px); } }
+@media (min-width: 1280px){ .builders__headline{ font-size: clamp(64px, 5vw, 140px); } }
+@media (min-width: 1200px){ .backends__headline{ font-size: clamp(48px, 4vw, 110px); } }
