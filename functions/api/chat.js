@@ -51,8 +51,10 @@ function extractReply(r) {
 
 export async function onRequestPost({ request, env }) {
   try {
-    if (!env.TURNSTILE_SECRET_KEY || !env.CHAT_LIMITS || !env.AI) {
-      return json({ error: "The assistant isn't configured yet." }, 500);
+    const missing = ["TURNSTILE_SECRET_KEY", "CHAT_LIMITS", "AI"].filter((k) => !env[k]);
+    if (missing.length) {
+      // Names only (never values) so setup problems are easy to spot. Safe to leave in.
+      return json({ error: `The assistant isn't configured yet. Missing in Cloudflare: ${missing.join(", ")}` }, 500);
     }
 
     const body = await request.json().catch(() => ({}));
