@@ -4,5 +4,11 @@
   "pages_build_output_dir": "./",
   "ai": {
     "binding": "AI"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "CHAT_LIMITS",
+      "id": "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+    }
+  ]
 }
