@@ -5,6 +5,7 @@
 // cards share one requestAnimationFrame loop and pause when off-screen.
 
 (function(){
+window.MX_GLASS = true; // High page shifts card hues with the scroll palette
 
 const quadVert = `
 attribute vec2 p;
@@ -193,7 +194,7 @@ class GlassCard{
         gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        gl.uniform1f(gl.getUniformLocation(this.bgProgram, 'hue'), this.hue);
+        gl.uniform1f(gl.getUniformLocation(this.bgProgram, 'hue'), (this.hue + (window.MX_HUE || 0) + 360) % 360);
         gl.uniform1f(gl.getUniformLocation(this.bgProgram, 'time'), t * .001);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
