@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metisor — Scales With Your Ideas</title>
+  <meta name="description" content="Metisor is an experimental C++ game engine built on DirectX 12 and Vulkan, exploring bleeding-edge rendering and architecture from integrated graphics to workstations.">
+  <link rel="icon" href="Website/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="Website/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Website/low.css">
+  <noscript><style>.rv{opacity:1;transform:none}.step,.who div{opacity:1;position:static;margin-bottom:18px}.steps,.who{height:auto}</style></noscript>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a href="#intro" class="nav__mark">Metisor</a>
+    <span class="nav__label" id="navLabel">01 — Intro</span>
+    <a href="#get" class="nav__cta">Get Metisor</a>
+  </header>
+  <nav class="rail" id="rail" aria-label="Chapters">
+    <a href="#intro" aria-label="Intro"></a><a href="#tiers" aria-label="The Core"></a><a href="#backends" aria-label="Backends"></a>
+    <a href="#pipeline" aria-label="Pipeline"></a><a href="#builders" aria-label="Who's building"></a><a href="#get" aria-label="Get Metisor"></a>
+  </nav>
+
+  <main>
+    <!-- 01 INTRO -->
+    <section class="scene" id="intro" data-title="Intro">
+      <div class="stage">
+        <img class="bg" src="Website/Metisor0.1.png" alt="A forest scene rendered in Metisor Alpha 0.1, featuring a glass sculpture of the version number 0.1" fetchpriority="high" decoding="async">
+        <div class="shade"></div>
+        <div class="intro-copy">
+          <p class="eyebrow">Version 0.1 — Windows 11</p>
+          <h1 class="mega">Metisor<span>scales with your ideas.</span></h1>
+          <p class="lede">An experimental C++ engine exploring bleeding-edge rendering on DirectX 12 and Vulkan — built to scale from a five-year-old laptop to workstation hardware.</p>
+          <div class="cta"><a href="#get" class="btn btn--accent">Download Metisor</a><a href="#tiers" class="btn btn--line">Explore the core</a></div>
+        </div>
+        <div class="facts">
+          <div><b>Render backends</b><span>DirectX 12 · Vulkan</span></div>
+          <div><b>Platforms live</b><span>Windows 11</span></div>
+          <div><b>In development</b><span>macOS · Linux</span></div>
+          <div><b>Runs on</b><span>Integrated graphics → workstations</span></div>
+        </div>
+        <div class="cue">Scroll</div>
+      </div>
+    </section>
+
+    <!-- 02 THE CORE -->
+    <section class="scene" id="tiers" data-title="The Core">
+      <div class="stage">
+        <div>
+          <p class="eyebrow">Workload distribution</p>
+          <h2 class="big">One engine.<br><span>Every tier.</span></h2>
+          <p class="lede">Built to adapt dynamically to the hardware it runs on — scaling workloads cleanly from integrated graphics to sixty-four core workstations.</p>
+          <div class="steps">
+            <div class="step on"><i>Tier 1</i><h3>Integrated &amp; low-end</h3><p>Laptops without a discrete GPU. Metisor scales resolution, draw distance and effect density automatically to hold a stable frame time.</p></div>
+            <div class="step"><i>Tier 2</i><h3>Mid-range desktop</h3><p>The most common target for hobbyist and indie projects. Full feature set, tuned defaults, no manual profiling required to ship.</p></div>
+            <div class="step"><i>Tier 3</i><h3>Workstation &amp; studio</h3><p>Multi-core, multi-GPU setups used by the studios building at scale. Metisor distributes load across every core it's given.</p></div>
+          </div>
+        </div>
+        <div><div class="grid64" id="grid64" aria-hidden="true"></div><div class="tierbar" id="tierbar" aria-hidden="true"><b class="on"></b><b></b><b></b></div></div>
+      </div>
+    </section>
+
+    <!-- 03 BACKENDS -->
+    <section class="scene scene--light" id="backends" data-title="Backends" data-side="0">
+      <div class="stage">
+        <p class="eyebrow" style="justify-content:center">Your choice</p>
+        <div class="word w1">DirectX 12.</div>
+        <div class="word w2">Vulkan.</div>
+        <div class="pill" aria-hidden="true"><i></i><span>DirectX 12</span><span>Vulkan</span></div>
+        <p class="lede">Metisor talks to the hardware you have, not the hardware we'd prefer you had. Switch backends without touching your project.</p>
+      </div>
+    </section>
+
+    <!-- 04 PIPELINE -->
+    <section class="scene" id="pipeline" data-title="Pipeline">
+      <div class="intro">
+        <p class="eyebrow rv">Under the hood</p>
+        <h2 class="big rv">Experimental <span>by design.</span></h2>
+        <p class="lede rv">Metisor is a playground for bleeding-edge engine ideas — testing custom rendering, UI, and scripting architectures from the ground up without legacy baggage.</p>
+      </div>
+      <div class="deck">
+        <article class="card" style="--i:0"><div><div class="n">01</div><h3>Built from scratch</h3><p>DirectX 12 and Vulkan paths written against our own architecture — not layered on someone else's engine.</p></div><div class="art art--1"></div></article>
+        <article class="card" style="--i:1"><div><div class="n">02</div><h3>Our own UI engine</h3><p>The editor runs on UI tooling built specifically for Metisor, not a repurposed web view or a third-party framework.</p></div><div class="art art--2"><i></i><i></i><i></i><i></i></div></article>
+        <article class="card" style="--i:2"><div><div class="n">03</div><h3>Our own virtualization</h3><p>Gameplay code will run on script virtualization we're building ourselves — designed to support several languages without compromising on speed.</p><div class="chips"><b>C++</b><b>C#</b><b>Metisor-native</b></div></div><div class="art art--3"><u></u><u></u><u></u><u></u></div></article>
+      </div>
+      <div class="note rv"><b>In development</b><span>Scripting support for C++, C#, and a Metisor-native custom language is on the roadmap, with room to add more through extensions. Alpha 0.1 doesn't include it yet — install to follow along as it lands.</span></div>
+    </section>
+
+    <!-- 05 WHO'S BUILDING -->
+    <section class="scene scene--light" id="builders" data-title="Who's Building" data-side="0">
+      <div class="stage">
+        <div>
+          <p class="eyebrow">Who's building with Metisor</p>
+          <h2 class="big">Built for one person.<br><span>Built for a full team.</span></h2>
+          <div class="who">
+            <div><i>Solo &amp; hobbyist</i><h3>Ship something on your own terms</h3><p>Most people building with Metisor right now are working alone or in small teams — learning, prototyping, or chasing a project they've wanted to make for years. No studio, no budget, no waiting on a green light.</p></div>
+            <div><i>Professional &amp; studio</i><h3>Scale up without switching engines</h3><p>A smaller slice of the people using Metisor are professional teams and studios pushing production-scale projects. The same engine that runs a solo prototype is built to hold up once a real team and a real deadline are attached to it.</p></div>
+          </div>
+        </div>
+        <div class="crowd" id="crowd" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 06 GET -->
+    <section class="scene" id="get" data-title="Get Metisor">
+      <div class="stage">
+        <div>
+          <p class="eyebrow">Alpha 0.1 — Windows 11</p>
+          <h2 class="big">Get <span>Metisor.</span></h2>
+          <p class="lede">This render was made entirely in Alpha 0.1 — our own renderer, handling real foliage and glass in the same scene. It's early, it's rough in places, and it's already this capable. Install it and watch it grow.</p>
+          <div class="cta"><a href="#" class="btn btn--accent">Download for Windows 11</a><a href="https://github.com/ScuffedWizard/Metisor-Game-Engine" class="btn btn--line" target="_blank" rel="noopener">View on GitHub</a></div>
+          <p class="fine">macOS and Linux support are in active development.</p>
+        </div>
+        <div class="shot"><img src="Website/Metisor0.1.png" alt="A forest scene rendered in Metisor Alpha 0.1, featuring a glass sculpture of the version number 0.1" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Metisor Engine</span>
+    <span>
+      <a href="https://github.com/ScuffedWizard/Metisor-Game-Engine/blob/main/license/LICENSE.txt" target="_blank" rel="noopener">License</a>
+      <a href="https://github.com/ScuffedWizard/Metisor-Game-Engine/raw/main/license/Metisor_EULA_v2.docx" target="_blank" rel="noopener">EULA</a>
+      <a href="https://github.com/ScuffedWizard/Metisor-Game-Engine" target="_blank" rel="noopener">GitHub</a>
+    </span>
+    <div class="m-tier-switch" aria-label="Graphics tier">
+      <a href="Low.html" class="is-active">Low</a>
+      <a href="Mid.html">Mid</a>
+      <a href="High.html">High</a>
+    </div>
+  </footer>
+
+  <script src="Website/low.js" defer></script>
+  <script src="Website/ai-dock.js" defer></script>
+</body>
+</html>

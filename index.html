@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyzing Device Performance...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0f19;
+            color: #94a3b8;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 400px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(148, 163, 184, 0.2);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            margin: 0 0 0.5rem 0;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            font-size: 0.875rem;
+            margin: 0;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h1 id="status-title">Analyzing device capabilities...</h1>
+        <p id="status-desc">Please wait while we configure your experience.</p>
+    </div>
+
+    <script>
+        const UI = {
+            title: document.getElementById('status-title'),
+            desc: document.getElementById('status-desc'),
+            update(title, desc) {
+                this.title.innerText = title;
+                this.desc.innerText = desc;
+            }
+        };
+
+        // Safety fallback timer: if anything hangs for more than 4 seconds, verify Mid or go to 404
+        const safetyTimer = setTimeout(async () => {
+            console.warn("[Benchmark] Operation timed out. Attempting fallback verification.");
+            await verifyAndRedirect("Modes/Mid.html", "404.html");
+        }, 4000);
+
+        async function verifyAndRedirect(targetUrl, fallbackUrl) {
+            try {
+                UI.update("Verifying version availability...", `Checking ${targetUrl}`);
+                console.log(`[Benchmark] Fetching verification for: ${targetUrl}`);
+
+                // Use fetch with HEAD or GET to check existence
+                const response = await fetch(targetUrl, { method: 'GET', cache: 'no-store' });
+                
+                if (response.ok) {
+                    console.log(`[Benchmark] File found (${response.status}). Redirecting to ${targetUrl}`);
+                    UI.update("Redirecting...", `Loading ${targetUrl}`);
+                    clearTimeout(safetyTimer);
+                    window.location.replace(targetUrl);
+                } else {
+                    console.warn(`[Benchmark] File not found or error response (${response.status}). Redirecting to ${fallbackUrl}`);
+                    UI.update("Version missing", `Redirecting to fallback...`);
+                    clearTimeout(safetyTimer);
+                    window.location.replace(fallbackUrl);
+                }
+            } catch (err) {
+                console.error("[Benchmark] Network or fetch error during verification:", err);
+                clearTimeout(safetyTimer);
+                window.location.replace(fallbackUrl);
+            }
+        }
+
+        async function runBenchmarkAndDetermineTier() {
+            try {
+                // 1. Hardware Concurrency (CPU Cores)
+                const cores = navigator.hardwareConcurrency || 2;
+                
+                // 2. Device Memory (RAM in GB, approximate)
+                const memory = navigator.deviceMemory || 4;
+
+                // 3. WebGL GPU Renderer Detection
+                let gpuScore = 1;
+                try {
+                    const canvas = document.createElement('canvas');
+                    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                    if (gl) {
+                        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+                        if (debugInfo) {
+                            const renderer = (gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || '').toLowerCase();
+                            if (renderer.includes('nvidia') || renderer.includes('rtx') || renderer.includes('gtx') || renderer.includes('apple m') || renderer.includes('radeon rx')) {
+                                gpuScore = 3;
+                            } else if (renderer.includes('intel iris') || renderer.includes('apple') || renderer.includes('adreno (tm) 6') || renderer.includes('adreno (tm) 7') || renderer.includes('mali-g7')) {
+                                gpuScore = 2;
+                            } else {
+                                gpuScore = 1;
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.warn("[Benchmark] WebGL detection skipped/failed.", e);
+                }
+
+                // 4. Quick CPU Math Benchmark
+                const startTime = performance.now();
+                let iterations = 10000000;
+                let val = 0;
+                for (let i = 0; i < iterations; i++) {
+                    val += Math.sqrt(i) * Math.sin(i);
+                }
+                const duration = performance.now() - startTime;
+                
+                let mathScore = 2;
+                if (duration < 25) mathScore = 3;
+                else if (duration < 65) mathScore = 2;
+                else mathScore = 1;
+
+                // 5. Aggregate Composite Score (Max score = 12)
+                let totalScore = 0;
+                if (cores >= 8) totalScore += 3;
+                else if (cores >= 4) totalScore += 2;
+                else totalScore += 1;
+
+                if (memory >= 8) totalScore += 3;
+                else if (memory >= 4) totalScore += 2;
+                else totalScore += 1;
+
+                totalScore += gpuScore;
+                totalScore += mathScore;
+
+                console.log(`[Benchmark] Computed Metrics -> Cores: ${cores}, RAM: ${memory}GB, GPU: ${gpuScore}, Math: ${mathScore}ms (${duration.toFixed(1)}ms). Total Score: ${totalScore}`);
+
+                // 6. Select Target Tier URL
+                let targetUrl = "Modes/Mid.html";
+                if (totalScore >= 10) {
+                    targetUrl = "Modes/High.html";
+                } else if (totalScore <= 6) {
+                    targetUrl = "Modes/Low.html";
+                } else {
+                    targetUrl = "Modes/Mid.html";
+                }
+
+                // 7. Verify file existence before redirecting
+                await verifyAndRedirect(targetUrl, "404.html");
+
+            } catch (err) {
+                console.error("[Benchmark] Unexpected error during benchmark execution:", err);
+                await verifyAndRedirect("Modes/Mid.html", "404.html");
+            }
+        }
+
+        // Run evaluation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Slight delay to ensure status message renders smoothly
+            setTimeout(runBenchmarkAndDetermineTier, 100);
+        });
+    </script>
+</body>
+</html>
