@@ -188,7 +188,10 @@
           sitekey,
           theme: 'dark',
           appearance: 'interaction-only',   // invisible unless Cloudflare needs a click
-          callback: (token) => { turnstileToken = token; },
+          callback: (token) => {
+            turnstileToken = token;
+            if (pending) { clearTimeout(pendingTimer); const q = pending; pending = null; send(q); }   // auto-send queued question
+          },
           'expired-callback': () => { turnstileToken = ''; }
         });
       }
@@ -212,14 +215,28 @@
     return str.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  input.addEventListener('keydown', async (e) => {
-    if (e.key !== 'Enter' || !input.value.trim()) return;
+  let pending = null, pendingTimer = 0;
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !input.value.trim() || input.disabled) return;
     const q = input.value.trim();
-    if (turnstileLoaded && !turnstileToken) {
-      log.innerHTML = '<div style="color:#9A9AA1;">Verifying you are human… press Enter again in a moment.</div>';
+    input.value = '';
+    if (turnstileLoaded && !turnstileToken) {            // still verifying: queue it, send automatically
+      pending = q;
+      input.disabled = true;
+      log.innerHTML = `<div style="margin-bottom:8px;color:#fff;"><strong>You:</strong> ${escapeHtml(q)}</div><div style="color:#9A9AA1;">Verifying you are human…</div>`;
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        if (!pending) return;
+        pending = null; input.disabled = false; input.focus();
+        log.innerHTML = '<div style="color:#f87171;">Verification didn\'t finish. Check your connection or any content blocker, then try again.</div>';
+      }, 15000);
       return;
     }
-    input.value = '';
+    send(q);
+  });
+
+  async function send(q) {
     input.disabled = true;
     log.innerHTML = `<div style="margin-bottom:8px;color:#fff;"><strong>You:</strong> ${escapeHtml(q)}</div><div style="color:#9A9AA1;">Thinking...</div>`;
 
@@ -248,7 +265,7 @@
         turnstileToken = '';
       }
     }
-  });
+  }
 
   const progressBar = document.createElement('div');
   progressBar.className = 'm-scroll-progress';
